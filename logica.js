@@ -53,7 +53,19 @@
     return { dadas: aulas.filter(x => x.aula.data <= hojeISO).length, total: aulas.length };
   }
 
-  const Logica = { isoLocal, paraData, domingoAlvo, situacao, progresso2027, todasAulas };
+  // 'Mt 5.1–6' → link da NAA no bible.com. Só a primeira faixa de versículos ('Cl 3.17,23–24' → 3.17).
+  // Capítulos inteiros ('Mt 5–7') abrem o primeiro capítulo. Sigla desconhecida → null.
+  function linkVersiculo(ref, EBD) {
+    const m = String(ref).trim().match(/^([1-3]?\s?[A-Za-zÀ-ú]+)\s+(\d+)(?:\.(\d+)(?:[–-](\d+))?)?/);
+    if (!m) return null;
+    const livro = EBD.livros.find(l => l.sigla === m[1].replace(/\s/g, ''));
+    if (!livro) return null;
+    let alvo = `${livro.usfm}.${m[2]}`;
+    if (m[3]) alvo += `.${m[3]}` + (m[4] ? `-${m[4]}` : '');
+    return `https://www.bible.com/bible/1840/${alvo}.NAA`;
+  }
+
+  const Logica = { isoLocal, paraData, domingoAlvo, situacao, progresso2027, todasAulas, linkVersiculo };
   if (typeof module !== 'undefined' && module.exports) module.exports = Logica;
   else window.Logica = Logica;
 })();
