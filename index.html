@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escola Bíblica · IP Calvário</title>
+<meta name="claude:search" content="Painel interativo da Escola Bíblica de uma igreja presbiteriana, feito para o celular. Mostra o próximo domingo de aula, o calendário de 2027 aula por aula e a grade de vinte cursos do plano de cinco anos, em quatro trilhas coloridas. Funciona como um guia ou cronograma de escola dominical.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Escola Bíblica da Igreja Presbiteriana Calvário: o ano de preparação de 2027 e o plano de cinco anos.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/700.css">
+<style>
+:root{
+  --fundo:#FAF8F3; --tinta:#1B2321; --teal:#46B5AF; --teal-escuro:#0E5753; --cinza:#6C7370;
+  --filete:#D9D6CC; --vers-fundo:#D7EFEC; --boas-vindas:#E7F4F2; --branco:#FFFFFF;
+  --t1:#E2583E; --t2:#1F9B94; --t3:#E9A416; --t4:#3A4AA6;
+  --c1:#0E5753; --c2:#46B5AF; --c3:#3A4AA6;
+  --titulo:'Bricolage Grotesque', system-ui, sans-serif;
+  --texto:'Instrument Sans', system-ui, sans-serif;
+  --nav:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 16px/1.6 var(--texto);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0}
+h2{font-size:30px}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 .9em}
+a{color:var(--teal-escuro)}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.rotulo{font:700 11px/1.3 var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--teal-escuro)}
+.rotulo.traco::before{content:"";display:inline-block;width:18px;height:2px;background:var(--teal);vertical-align:middle;margin-right:8px}
+.secundario{color:var(--cinza)}
+.lead{font-size:18px;line-height:1.5}
+.vers{display:inline-block;background:var(--vers-fundo);color:var(--teal-escuro);font:700 12.5px/1 var(--texto);padding:4px 7px;border-radius:5px;white-space:nowrap;vertical-align:1px}
+
+/* Cabeçalho */
+header.topo{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--filete)}
+header.topo .wrap{display:flex;align-items:center;gap:10px;height:56px}
+header.topo img{width:30px;height:30px;border-radius:50%}
+.marca{display:flex;flex-direction:column;line-height:1.1}
+.marca small{font:700 9.5px/1.2 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.marca b{font:700 16px/1.1 var(--titulo)}
+.barras{display:flex;gap:4px;margin-left:auto;margin-right:6px}
+.barras i{width:14px;height:3px;border-radius:2px}
+.btn-icone{border:1px solid var(--filete);background:var(--branco);border-radius:999px;height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600}
+.btn-icone svg{width:16px;height:16px}
+
+/* Navegação */
+nav.abas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--branco);border-top:1px solid var(--filete);padding-bottom:env(safe-area-inset-bottom)}
+nav.abas ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);max-width:760px}
+nav.abas a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--nav);text-decoration:none;color:var(--cinza);font:600 11px/1 var(--texto)}
+nav.abas a svg{width:22px;height:22px}
+nav.abas a[aria-current="page"]{color:var(--teal-escuro)}
+nav.abas a[aria-current="page"] svg{stroke:var(--teal)}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  nav.abas{position:sticky;top:56px;bottom:auto;border-top:0;border-bottom:1px solid var(--filete);background:rgba(250,248,243,.94)}
+  nav.abas a{flex-direction:row;height:46px;font-size:14px;gap:8px}
+  nav.abas a svg{width:18px;height:18px}
+}
+
+section.secao{padding:28px 0 48px}
+section.secao[hidden]{display:none}
+.bloco{margin-top:36px}
+.bloco > h2{margin:8px 0 14px}
+.filete{height:1px;background:var(--filete);border:0;margin:28px 0}
+
+/* Início */
+.hero h1{font-size:44px;line-height:.98;margin:10px 0 14px}
+.hero .barras{margin:0 0 14px}
+.hero .barras i{width:28px;height:5px}
+.cartao{background:var(--branco);border:1px solid var(--filete);border-radius:18px;padding:20px;margin-top:22px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.cartao .topo-cartao{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.cartao h3{font-size:24px;margin:6px 0 8px}
+.cartao .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.cartao .leia{border-top:1px solid var(--filete);margin-top:14px;padding-top:12px;font-size:15px}
+.cartao .leia b{display:block;font:700 11px/1.3 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);margin-bottom:4px}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 16px;font:600 14px/1 var(--texto);text-decoration:none;cursor:pointer;border:1px solid var(--teal-escuro);background:var(--teal-escuro);color:#fff}
+.btn.claro{background:transparent;color:var(--teal-escuro)}
+.btn svg{width:16px;height:16px}
+.selo{white-space:nowrap;display:inline-block;font:700 11px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;color:#fff}
+.progresso{margin-top:18px}
+.progresso .trilho{height:8px;background:#ECE9E1;border-radius:99px;overflow:hidden;display:flex}
+.progresso .trilho span{display:block;height:100%}
+.progresso small{display:flex;justify-content:space-between;color:var(--cinza);font-size:13px;margin-top:6px}
+.atalhos{display:grid;gap:12px;margin-top:22px}
+@media (min-width:640px){.atalhos{grid-template-columns:1fr 1fr}}
+.atalho{display:block;text-decoration:none;color:inherit;background:var(--branco);border:1px solid var(--filete);border-radius:16px;padding:18px}
+.atalho h3{margin:6px 0 6px}
+.atalho p{color:var(--cinza);font-size:14.5px;margin:0 0 10px}
+.mini-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.mini-grade i{height:12px;border-radius:3px}
+.mini-cursos{display:flex;gap:4px}
+.mini-cursos i{height:12px;border-radius:3px}
+
+/* O plano */
+.carta p{font-size:16.5px}
+.assinatura{font-style:italic;color:var(--cinza)}
+.assinatura b{display:block;font-style:normal;color:var(--tinta);margin-top:4px}
+.espiral-bloco{display:grid;gap:18px;align-items:center}
+@media (min-width:640px){.espiral-bloco{grid-template-columns:220px 1fr}}
+.espiral-bloco svg{width:200px;height:200px;margin:0 auto;display:block}
+.trilha{border-top:4px solid;padding:14px 0 6px;margin-top:18px}
+.trilha h3{font-size:22px;margin:4px 0 2px}
+.trilha .sub{color:var(--cinza);font-style:italic;margin-bottom:8px}
+.arco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+.arco div{background:var(--branco);border:1px solid var(--filete);border-radius:12px;padding:12px 8px;text-align:center}
+.arco b{display:block;font:700 26px/1 var(--titulo);color:var(--teal)}
+.arco span{font-size:11.5px;overflow-wrap:anywhere;font-weight:600}
+.lista-quad{list-style:none;padding:0;margin:10px 0}
+.lista-quad li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.lista-quad li i{flex:0 0 10px;height:10px;border-radius:2px;transform:translateY(1px)}
+
+/* 2027 */
+.linha-ano{display:grid;grid-template-columns:repeat(49,1fr);gap:2px;margin:14px 0 6px}
+.linha-ano span{height:26px;border-radius:2px}
+.linha-ano span.folga{background:repeating-linear-gradient(45deg,#E4E0D6 0 3px,#F3F0E8 3px 6px)}
+.linha-ano span.hoje{outline:2px solid var(--tinta);outline-offset:1px}
+.meses{display:flex;justify-content:space-between;font-size:11px;color:var(--cinza)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.aviso{font-size:13.5px;color:var(--cinza);font-style:italic;margin-top:10px}
+details.curso{background:var(--branco);border:1px solid var(--filete);border-radius:18px;margin-top:14px;overflow:hidden}
+details.curso > summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+details.curso > summary::-webkit-details-marker{display:none}
+.num-curso{font:700 34px/1 var(--titulo);width:52px;height:52px;border-radius:14px;color:#fff;display:grid;place-items:center}
+details.curso h3{font-size:20px}
+details.curso .resumo-curso{font-size:13.5px;color:var(--cinza);margin-top:3px}
+details.curso .seta{transition:transform .2s;color:var(--cinza)}
+details.curso[open] .seta{transform:rotate(180deg)}
+.corpo-curso{padding:0 18px 18px}
+.corpo-curso h4{font:700 11px/1.3 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-escuro);margin:18px 0 8px}
+ol.aulas{list-style:none;padding:0;margin:0;border-top:1px solid var(--filete)}
+ol.aulas li{border-bottom:1px solid var(--filete);padding:12px 0;display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;scroll-margin-top:120px}
+ol.aulas li.atual{background:linear-gradient(90deg,var(--boas-vindas),transparent);margin:0 -18px;padding:12px 18px}
+ol.aulas .data{font:700 15px/1.1 var(--titulo)}
+ol.aulas .data small{display:block;font:600 11px/1.3 var(--texto);color:var(--cinza);margin-top:2px}
+ol.aulas .tema{font-weight:600;line-height:1.35}
+ol.aulas .det{font-size:13.5px;color:var(--cinza);margin-top:4px}
+ol.aulas li.folga-li{grid-template-columns:56px 1fr;color:var(--cinza);font-style:italic}
+.compart-mini{border:0;background:none;padding:4px;cursor:pointer;color:var(--cinza)}
+.compart-mini svg{width:18px;height:18px}
+.subbloco{font:700 12px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);padding:14px 0 6px}
+.ref{font-size:14px;color:var(--cinza);margin:6px 0}
+.ref b{color:var(--tinta)}
+
+/* Cinco anos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;position:sticky;top:56px;z-index:5;background:var(--fundo);padding:8px 0}
+@media (min-width:900px){.filtros{top:102px}}
+.chip{border:1px solid var(--filete);background:var(--branco);border-radius:999px;padding:8px 12px;font:600 13px/1 var(--texto);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.ano{border-top:3px solid var(--tinta);margin-top:26px;padding-top:12px}
+.ano-topo{display:flex;gap:14px;align-items:flex-start}
+.ano-num{font:700 54px/.85 var(--titulo);color:var(--teal)}
+.ano-topo h3{font-size:22px}
+.ano-topo p{font-size:14.5px;color:var(--cinza);margin:6px 0 0}
+.cursos-ano{display:grid;gap:8px;margin-top:14px}
+@media (min-width:640px){.cursos-ano{grid-template-columns:1fr 1fr}}
+.curso-grade{text-align:left;border:1px solid var(--filete);border-left:6px solid;background:var(--branco);border-radius:12px;padding:12px 14px;cursor:pointer;display:block;width:100%}
+.curso-grade small{display:block;font:700 10.5px/1.3 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza)}
+.curso-grade span{display:block;font-weight:600;margin-top:3px;line-height:1.3}
+.curso-grade[hidden]{display:none}
+.conversam{background:var(--boas-vindas);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:24px;font-size:15px}
+
+/* Painel de detalhe */
+#detalhe-curso{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(27,35,33,.45)}
+#detalhe-curso[hidden]{display:none}
+.folha{background:var(--fundo);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:900px){#detalhe-curso{align-items:center}.folha{border-radius:20px}}
+.folha .faixa{padding:22px 20px 18px;position:relative}
+.folha .faixa .grande{position:absolute;right:14px;top:4px;font:700 92px/1 var(--titulo);opacity:.22}
+.folha .faixa h3{font-size:24px;margin-top:8px;max-width:88%}
+.folha .conteudo{padding:16px 20px}
+.folha h4{font:700 11px/1.3 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-escuro);margin:16px 0 6px}
+.caixa-ref{border-left:4px solid;border-radius:0 10px 10px 0;padding:12px 14px;margin-top:16px;font-size:14.5px}
+.caixa-ref p{margin:0 0 8px}
+.fechar{position:sticky;top:0;float:right;margin:12px 12px 0 0;z-index:2;border:0;background:rgba(255,255,255,.9);border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
+
+/* Participar */
+.participar h3{color:var(--teal-escuro);font-size:19px;margin:22px 0 6px}
+.boas-vindas{background:var(--boas-vindas);border-left:4px solid var(--teal);border-radius:0 14px 14px 0;padding:18px;margin-top:26px}
+.boas-vindas .destaque{font:700 26px/1.1 var(--titulo);color:var(--teal-escuro);margin-bottom:10px}
+
+footer.rodape{border-top:1px solid var(--filete);padding:18px 0 30px;font-size:13px;color:var(--cinza)}
+footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+#aviso-copia{position:fixed;left:50%;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#aviso-copia.on{opacity:1}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <img src="logo-calvario-teal.svg" alt="" onerror="this.remove()">
+    <div class="marca"><small>Igreja Presbiteriana Calvário</small><b>Escola Bíblica</b></div>
+    <div class="barras" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
+    <button class="btn-icone" id="compartilhar-topo" type="button" aria-label="Compartilhar esta página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>
+      <span>Enviar</span>
+    </button>
+  </div>
+</header>
+
+<nav class="abas" aria-label="Seções">
+  <ul>
+    <li><a href="#inicio" data-aba="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Início</a></li>
+    <li><a href="#plano" data-aba="plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>O plano</a></li>
+    <li><a href="#ano2027" data-aba="ano2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2027</a></li>
+    <li><a href="#cinco-anos" data-aba="cinco-anos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cinco anos</a></li>
+    <li><a href="#participar" data-aba="participar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Participar</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="secao" id="sec-inicio"></section>
+  <section class="secao" id="sec-plano" hidden></section>
+  <section class="secao" id="sec-ano2027" hidden></section>
+  <section class="secao" id="sec-cinco-anos" hidden></section>
+  <section class="secao" id="sec-participar" hidden></section>
+</main>
+
+<footer class="rodape"><div class="wrap"><span>Igreja Presbiteriana Calvário</span><span>@calvario_ipb</span></div></footer>
+
+<div id="detalhe-curso" hidden role="dialog" aria-modal="true" aria-labelledby="detalhe-titulo"></div>
+<div id="aviso-copia" role="status" aria-live="polite"></div>
+
+<script src="dados.js"></script>
+<script src="logica.js"></script>
+<script>
+(function () {
+  const { trilhas, anos, cursos2027, folgas, grade, textos } = window.EBD;
+  const L = window.Logica;
+  const $ = s => document.querySelector(s);
+  const trilhaPor = id => trilhas.find(t => t.id === id);
+  const corCurso = id => `var(--c${id})`;
+
+  // Data de hoje (aceita ?hoje=AAAA-MM-DD para conferência)
+  const param = new URLSearchParams(location.search).get('hoje');
+  const HOJE = /^\d{4}-\d{2}-\d{2}$/.test(param || '') ? param : L.isoLocal(new Date());
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // {Mt 5.3–12} vira etiqueta de versículo
+  const txt = s => esc(s).replace(/\{([^}]+)\}/g, '<span class="vers">$1</span>');
+  const vers = ref => `<span class="vers">${esc(ref)}</span>`;
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const MESES_C = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dataLonga = iso => { const d = L.paraData(iso); return `${d.getDate()} de ${MESES[d.getMonth()]}`; };
+  const dataCurta = iso => { const d = L.paraData(iso); return `${String(d.getDate()).padStart(2, '0')} ${MESES_C[d.getMonth()]}`; };
+  const diasAte = iso => Math.round((L.paraData(iso) - L.paraData(HOJE)) / 864e5);
+  const plural = (lista, um, varios) => lista.length > 1 ? varios : um;
+  const leituras = (rotuloUm, rotuloVarios, lista) => lista && lista.length ? `<p><b>${plural(lista, rotuloUm, rotuloVarios)}:</b> ${lista.map(esc).join('; ')}</p>` : '';
+  const ICONE_ENVIAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>';
+
+  /* ---------- Início ---------- */
+  function cartaoDomingo() {
+    const s = L.situacao(HOJE, window.EBD);
+    const quando = s.data === HOJE ? 'Hoje' : (diasAte(s.data) <= 7 ? 'Próximo domingo' : 'Domingo');
+    const blocoAula = (curso, aula, titulo) => `
+      <div class="topo-cartao"><span class="rotulo traco">${titulo}</span>
+        <span class="selo" style="background:${corCurso(curso.id)}">Curso ${curso.id} · Aula ${aula.n} de ${curso.aulas.length}</span></div>
+      <div class="secundario">${esc(curso.titulo)}</div>
+      <h3>${esc(aula.tema)}</h3>
+      <div class="meta">${aula.texto ? vers(aula.texto) : ''}</div>
+      <div class="leia"><b>Para ler antes</b>${esc(aula.leitura)}</div>
+      <div class="acoes"><a class="btn" href="#aula-${curso.id}-${aula.n}">Ver no calendário</a>
+        <button class="btn claro" type="button" data-compartilhar="#aula-${curso.id}-${aula.n}" data-titulo="${esc(aula.tema)}">${ICONE_ENVIAR} Enviar</button></div>`;
+
+    if (s.tipo === 'antes') {
+      const dias = diasAte(s.proxima.aula.data);
+      return `<p class="lead" style="margin:0 0 6px"><b>As aulas começam em ${dataLonga(s.proxima.aula.data)} de 2027.</b> ${dias > 1 ? `Faltam ${dias} dias.` : ''}</p>` +
+        blocoAula(s.proxima.curso, s.proxima.aula, 'Primeira aula');
+    }
+    if (s.tipo === 'aula') return blocoAula(s.curso, s.aula, `${quando} · ${dataLonga(s.data)}`);
+    if (s.tipo === 'folga') {
+      return `<div class="topo-cartao"><span class="rotulo traco">${quando} · ${dataLonga(s.data)}</span></div>
+        <h3>Sem Escola Bíblica neste domingo</h3>
+        <p class="secundario">${esc(s.motivo)}. A classe volta a se reunir em ${dataLonga(s.proxima.aula.data)}.</p>
+        <hr class="filete" style="margin:16px 0">` + blocoAula(s.proxima.curso, s.proxima.aula, 'Próxima aula');
+    }
+    if (s.tipo === 'grade') {
+      const t = trilhaPor(s.item.trilha);
+      return `<div class="topo-cartao"><span class="rotulo traco">${s.item.anoCivil} · Ano ${s.item.ano}</span>
+          <span class="selo" style="background:${t.cor};color:${t.corTexto}">${t.trimestre}</span></div>
+        <div class="secundario">${esc(t.nome)}</div>
+        <h3>${esc(s.item.titulo)}</h3>
+        <p>${txt(s.item.descricao)}</p>
+        <div class="acoes"><button class="btn" type="button" data-abrir-curso="${s.item.ano}-${s.item.trilha}">Ver o curso</button></div>`;
+    }
+    return `<span class="rotulo traco">Escola Bíblica</span>
+      <h3>Concluímos os cinco anos do plano</h3>
+      <p class="secundario">Damos graças a Deus pelo caminho percorrido. Os cursos continuam aqui para consulta.</p>
+      <div class="acoes"><a class="btn" href="#cinco-anos">Rever os cursos</a></div>`;
+  }
+
+  function barraProgresso() {
+    if (HOJE > '2027-12-31') return '';
+    const p = L.progresso2027(HOJE, window.EBD);
+    const partes = cursos2027.map(c => {
+      const feitas = c.aulas.filter(a => a.data <= HOJE).length;
+      return `<span style="width:${(feitas / p.total) * 100}%;background:${corCurso(c.id)}"></span>`;
+    }).join('');
+    return `<div class="progresso" aria-label="Aulas de 2027 já dadas: ${p.dadas} de ${p.total}">
+      <div class="trilho">${partes}</div>
+      <small><span>2027: ${p.dadas} de ${p.total} aulas</span><span>até 26 de dezembro</span></small></div>`;
+  }
+
+  function renderInicio() {
+    const mini = trilhas.map(t => `<i style="background:${t.cor}"></i>`).join('').repeat(5);
+    $('#sec-inicio').innerHTML = `<div class="wrap">
+      <div class="hero">
+        <span class="rotulo">Plano de ensino · 2027 a 2032</span>
+        <h1>Formar leitores da Bíblia.</h1>
+        <div class="barras" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
+        <p class="lead">${txt(textos.abertura)} ${txt(textos.ano2027.abertura)}</p>
+      </div>
+      <div class="cartao" id="cartao-domingo">${cartaoDomingo()}${barraProgresso()}</div>
+      <div class="atalhos">
+        <a class="atalho" href="#ano2027"><span class="rotulo">2027 · Ano de preparação</span><h3>Três cursos, 45 aulas</h3>
+          <p>O Sermão do Monte, Marcas de uma igreja saudável e Panorama da Bíblia.</p>
+          <div class="mini-cursos">${cursos2027.map(c => `<i style="flex:${c.aulas.length};background:${corCurso(c.id)}"></i>`).join('')}</div></a>
+        <a class="atalho" href="#cinco-anos"><span class="rotulo">2028 a 2032 · Plano de cinco anos</span><h3>Quatro trilhas, vinte cursos</h3>
+          <p>Um curso por trimestre. A cada ano voltamos às mesmas trilhas com mais profundidade.</p>
+          <div class="mini-grade">${mini}</div></a>
+      </div></div>`;
+  }
+
+  /* ---------- O plano ---------- */
+  function espiralSVG() {
+    const cx = 100, cy = 100, pts = [];
+    for (let a = 0; a <= 6 * Math.PI; a += 0.08) {
+      const r = 14 + a * 4.4;
+      pts.push(`${(cx + r * Math.cos(a - Math.PI / 2)).toFixed(1)},${(cy + r * Math.sin(a - Math.PI / 2)).toFixed(1)}`);
+    }
+    let pontos = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i + 0.5) * (Math.PI / 2);
+      const r = 14 + a * 4.4;
+      const x = cx + r * Math.cos(a - Math.PI / 2), y = cy + r * Math.sin(a - Math.PI / 2);
+      const cor = trilhas[i % 4].cor;
+      pontos += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${cor}" opacity=".18"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${cor}"/>`;
+    }
+    const guias = [30, 55, 80].map(r => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="#1B2321" stroke-opacity=".1"/>`).join('');
+    const raios = [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 - Math.PI / 2; return `<line x1="100" y1="100" x2="${(100 + 96 * Math.cos(a)).toFixed(1)}" y2="${(100 + 96 * Math.sin(a)).toFixed(1)}" stroke="#1B2321" stroke-opacity=".1"/>`; }).join('');
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Espiral: a cada ano as quatro trilhas voltam com mais profundidade">${guias}${raios}
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#1B2321" stroke-opacity=".42" stroke-width="1.4"/>${pontos}</svg>`;
+  }
+
+  function renderPlano() {
+    const arco = [{ ano: 1, momento: 'Fundamentos' }].concat(anos.slice(1).map(a => ({ ano: a.ano, momento: a.tema })));
+    $('#sec-plano').innerHTML = `<div class="wrap">
+      <span class="rotulo traco">O plano</span>
+      <h2 style="margin:8px 0 14px">Um caminho de cinco anos</h2>
+      <div class="carta">
+        <p class="lead">Querida igreja,</p>
+        ${textos.apresentacao.map(p => `<p>${txt(p)}</p>`).join('')}
+        <p class="assinatura">Com amor em Cristo,<b>${esc(textos.assinatura)}</b></p>
+      </div>
+
+      <div class="bloco">
+        <span class="rotulo traco">Como o currículo funciona</span>
+        <h2>Quatro trilhas em espiral</h2>
+        <div class="espiral-bloco">${espiralSVG()}
+          <div><p>${txt(textos.espiral)}</p>
+          <ul class="lista-quad">${trilhas.map(t => `<li><i style="background:${t.cor}"></i><span><b>${t.trimestre} · ${esc(t.nome)}</b>: ${esc(t.subtitulo)}</span></li>`).join('')}</ul></div>
+        </div>
+        ${trilhas.map(t => `<div class="trilha" style="border-color:${t.cor}"><span class="rotulo" style="color:${t.id === 'T3' ? '#8a5f00' : t.cor}">${t.trimestre}</span>
+          <h3>${esc(t.nome)}</h3><div class="sub">${esc(t.subtitulo)}</div><p>${txt(t.texto)}</p></div>`).join('')}
+      </div>
+
+      <div class="bloco">
+        <span class="rotulo traco">O fio condutor</span>
+        <h2>O plano de Deus, ano a ano</h2>
+        <p>${txt(textos.fioCondutor[0])}</p>
+        <div class="arco">${arco.map(a => `<div><b>${a.ano}</b><span>${esc(a.momento)}</span></div>`).join('')}</div>
+        <p>${txt(textos.fioCondutor[1])}</p>
+        <div class="conversam"><b>Cursos que conversam entre si.</b> ${txt(textos.conversam)}</div>
+      </div></div>`;
+  }
+
+  /* ---------- 2027 ---------- */
+  function renderAno2027() {
+    const s = L.situacao(HOJE, window.EBD);
+    const alvo = s.tipo === 'aula' ? s.aula.data : (s.proxima ? s.proxima.aula.data : null);
+    const mapa = {};
+    cursos2027.forEach(c => c.aulas.forEach(a => { mapa[a.data] = c.id; }));
+    folgas.forEach(f => { mapa[f.data] = 'folga'; });
+    const domingos = Object.keys(mapa).sort();
+    const linha = domingos.map(d => {
+      const v = mapa[d];
+      const titulo = v === 'folga' ? `${dataLonga(d)}: sem aula (${folgas.find(f => f.data === d).motivo})` : `${dataLonga(d)}: Curso ${v}`;
+      return `<span class="${v === 'folga' ? 'folga' : ''}${d === alvo ? ' hoje' : ''}" style="${v === 'folga' ? '' : `background:${corCurso(v)}`}" title="${esc(titulo)}"></span>`;
+    }).join('');
+
+    const cursoHTML = c => {
+      const linhas = [];
+      const folgasDoCurso = folgas.filter(f => f.data > c.aulas[0].data && f.data < c.aulas.at(-1).data);
+      let blocoAtual = null;
+      const itens = c.aulas.map(a => ({ tipo: 'aula', data: a.data, a })).concat(folgasDoCurso.map(f => ({ tipo: 'folga', data: f.data, f }))).sort((x, y) => x.data.localeCompare(y.data));
+      itens.forEach(it => {
+        if (it.tipo === 'folga') {
+          linhas.push(`<li class="folga-li"><div class="data">${dataCurta(it.data)}</div><div>Sem aula · ${esc(it.f.motivo)}</div></li>`);
+          return;
+        }
+        const a = it.a;
+        if (a.bloco && a.bloco !== blocoAtual) { blocoAtual = a.bloco; linhas.push(`<li class="subbloco" style="display:block;padding:14px 0 6px">${a.bloco === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</li>`); }
+        linhas.push(`<li id="aula-${c.id}-${a.n}" class="${a.data === alvo ? 'atual' : ''}">
+          <div class="data">${dataCurta(a.data)}<small>Aula ${a.n}</small></div>
+          <div><div class="tema">${esc(a.tema)}</div><div class="det">${a.texto ? vers(a.texto) + ' · ' : ''}Para ler: ${esc(a.leitura)}</div></div>
+          <button class="compart-mini" type="button" data-compartilhar="#aula-${c.id}-${a.n}" data-titulo="${esc(a.tema)}" aria-label="Enviar a aula ${a.n}">${ICONE_ENVIAR}</button></li>`);
+      });
+      const aberto = alvo && c.aulas.some(a => a.data === alvo);
+      return `<details class="curso" id="curso-${c.id}"${aberto ? ' open' : ''}>
+        <summary><span class="num-curso" style="background:${corCurso(c.id)}">${c.id}</span>
+          <span><h3>${esc(c.titulo)}</h3><div class="resumo-curso">${esc(c.periodo)} · ${c.aulas.length} aulas · ${esc(c.subtitulo)}</div></span>
+          <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="corpo-curso">
+          <h4>O que estudaremos</h4><p>${txt(c.ideia)}</p>${c.nota ? `<p>${txt(c.nota)}</p>` : ''}
+          <h4>Por que importa</h4><p>${txt(c.porQue)}</p>
+          <h4>As aulas</h4><ol class="aulas">${linhas.join('')}</ol>
+          <div class="caixa-ref" style="border-color:${corCurso(c.id)};background:#fff">
+            <p><b>Westminster:</b> ${esc(c.westminster)}</p>
+            ${leituras('Leitura principal', 'Leituras principais', c.leituraPrincipal)}
+            ${leituras('Leitura complementar', 'Leituras complementares', c.leituraComplementar)}
+          </div>
+        </div></details>`;
+    };
+
+    $('#sec-ano2027').innerHTML = `<div class="wrap">
+      <span class="rotulo traco">2027 · Ano de preparação</span>
+      <h2 style="margin:8px 0 14px">Ouvir Jesus, viver como igreja, conhecer toda a Bíblia</h2>
+      <p class="lead">${txt(textos.ano2027.abertura)}</p>
+      ${textos.ano2027.porque.map(p => `<h3 style="margin:18px 0 6px;color:var(--teal-escuro)">${esc(p.titulo)}</h3><p>${txt(p.texto)}</p>`).join('')}
+
+      <div class="bloco">
+        <span class="rotulo traco">O ano em um quadro</span>
+        <h2>49 domingos, 45 aulas</h2>
+        <p>${txt(textos.ano2027.quadro)}</p>
+        <div class="linha-ano" role="img" aria-label="Domingos de 24 de janeiro a 26 de dezembro de 2027, por curso, com quatro domingos sem aula">${linha}</div>
+        <div class="meses"><span>jan</span><span>abr</span><span>jul</span><span>out</span><span>dez</span></div>
+        <div class="legenda">${cursos2027.map(c => `<span><i style="background:${corCurso(c.id)}"></i>${esc(c.titulo)}</span>`).join('')}
+          <span><i style="background:repeating-linear-gradient(45deg,#E4E0D6 0 3px,#F3F0E8 3px 6px)"></i>Sem aula: ${folgas.map(f => `${dataCurta(f.data)} (${esc(f.motivo)})`).join(', ')}</span></div>
+        <p class="aviso">Datas podem ter pequenos ajustes ao longo do ano.</p>
+      </div>
+
+      <div class="bloco">
+        <span class="rotulo traco">Os cursos</span>
+        <h2>Aula por aula</h2>
+        <p class="secundario">Toque em um curso para ver as aulas, o texto bíblico e o que ler antes.</p>
+        ${cursos2027.map(cursoHTML).join('')}
+      </div></div>`;
+  }
+
+  /* ---------- Cinco anos ---------- */
+  function renderCincoAnos() {
+    $('#sec-cinco-anos').innerHTML = `<div class="wrap">
+      <span class="rotulo traco">2028 a 2032</span>
+      <h2 style="margin:8px 0 14px">O plano de cinco anos</h2>
+      <p class="lead">Quatro trimestres por ano, uma trilha por trimestre, vinte cursos ao todo. Toque em um curso para ver o que vamos estudar e as leituras.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por trilha">
+        <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todas</button>
+        ${trilhas.map(t => `<button class="chip" type="button" data-filtro="${t.id}" aria-pressed="false"><i style="background:${t.cor}"></i>${esc(t.nome)}</button>`).join('')}
+      </div>
+      ${anos.map(a => `<div class="ano">
+        <div class="ano-topo"><div class="ano-num">${a.ano}</div>
+          <div><span class="rotulo">Ano ${a.ano} · ${a.anoCivil}</span><h3>${esc(a.tema)}</h3><p>${txt(a.texto)}</p></div></div>
+        <div class="cursos-ano">${grade.filter(g => g.ano === a.ano).map(g => { const t = trilhaPor(g.trilha); return `
+          <button class="curso-grade" type="button" data-trilha="${g.trilha}" data-abrir-curso="${g.ano}-${g.trilha}" style="border-left-color:${t.cor}">
+            <small>${t.trimestre} · ${esc(t.nome)}</small><span>${esc(g.titulo)}</span></button>`; }).join('')}</div>
+      </div>`).join('')}
+      <div class="conversam"><b>Nas referências,</b> CFW é a Confissão de Fé de Westminster, CM o Catecismo Maior e BC o Breve Catecismo.</div>
+    </div>`;
+  }
+
+  function abrirCurso(chave) {
+    const [ano, trilha] = chave.split('-');
+    const g = grade.find(x => x.ano === Number(ano) && x.trilha === trilha);
+    if (!g) return;
+    const t = trilhaPor(g.trilha);
+    const painel = $('#detalhe-curso');
+    painel.innerHTML = `<div class="folha">
+      <button class="fechar" type="button" aria-label="Fechar">×</button>
+      <div class="faixa" style="background:${t.cor};color:${t.corTexto}">
+        <span class="grande" aria-hidden="true">${g.ano}</span>
+        <span class="rotulo" style="color:inherit;opacity:.9">Ano ${g.ano} · ${g.anoCivil} · ${t.trimestre}</span>
+        <div style="font-weight:600;margin-top:4px">${esc(t.nome)}</div>
+        <h3 id="detalhe-titulo">${esc(g.titulo)}</h3>
+      </div>
+      <div class="conteudo">
+        <h4>O que estudaremos</h4><p>${txt(g.descricao)}</p>
+        ${g.porQue ? `<h4>Por que importa</h4><p>${txt(g.porQue)}</p>` : ''}
+        <div class="caixa-ref" style="border-color:${t.cor};background:color-mix(in srgb, ${t.cor} 11%, white)">
+          <p><b>Westminster:</b> ${esc(g.westminster)}</p>
+          ${leituras('Leitura principal', 'Leituras principais', g.leituraPrincipal)}
+          ${leituras('Leitura alternativa', 'Leituras alternativas', g.leituraAlternativa)}
+        </div>
+      </div></div>`;
+    painel.hidden = false;
+    document.body.style.overflow = 'hidden';
+    painel.querySelector('.fechar').focus();
+  }
+  function fecharCurso() { $('#detalhe-curso').hidden = true; document.body.style.overflow = ''; }
+
+  /* ---------- Participar ---------- */
+  function renderParticipar() {
+    $('#sec-participar').innerHTML = `<div class="wrap participar">
+      <span class="rotulo traco">Participar</span>
+      <h2 style="margin:8px 0 6px">Como participar</h2>
+      ${textos.comoParticipar.map(c => `<h3>${esc(c.titulo)}</h3><p>${txt(c.texto)}</p>`).join('')}
+      <div class="bloco"><span class="rotulo traco">Do domingo à semana</span><h2>Escola Bíblica e Pequenos Grupos</h2>
+        ${textos.semana.map(p => `<p>${txt(p)}</p>`).join('')}</div>
+      <div class="bloco"><span class="rotulo traco">Perguntas frequentes</span><h2>Dúvidas comuns</h2>
+        ${textos.perguntas.map(q => `<h3>${esc(q.pergunta)}</h3><p>${txt(q.resposta)}</p>`).join('')}</div>
+      <div class="boas-vindas">
+        <div class="destaque">${txt(textos.convite[0])}</div>
+        ${textos.convite.slice(1).map(p => `<p>${txt(p)}</p>`).join('')}
+      </div></div>`;
+  }
+
+  /* ---------- Navegação ---------- */
+  const ABAS = ['inicio', 'plano', 'ano2027', 'cinco-anos', 'participar'];
+  function mostrar(aba) {
+    ABAS.forEach(a => { $('#sec-' + a).hidden = a !== aba; });
+    document.querySelectorAll('nav.abas a').forEach(a => {
+      if (a.dataset.aba === aba) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function rotear() {
+    fecharCurso();
+    const h = decodeURIComponent(location.hash.slice(1));
+    let m;
+    if (ABAS.includes(h)) { mostrar(h); window.scrollTo(0, 0); return; }
+    if ((m = h.match(/^aula-(\d+)-(\d+)$/))) {
+      mostrar('ano2027');
+      const el = document.getElementById(h);
+      if (el) {
+        const det = el.closest('details');
+        if (det) det.open = true;
+        requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      } else window.scrollTo(0, 0);
+      return;
+    }
+    if ((m = h.match(/^curso-(\d)-(T\d)$/))) { mostrar('cinco-anos'); abrirCurso(`${m[1]}-${m[2]}`); return; }
+    mostrar('inicio');
+  }
+
+  /* ---------- Compartilhar ---------- */
+  function avisar(msg) {
+    const el = $('#aviso-copia');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(avisar.t); avisar.t = setTimeout(() => el.classList.remove('on'), 2200);
+  }
+  async function compartilhar(ancora, titulo) {
+    const url = location.origin === 'null' || location.protocol === 'file:' ? location.href.split('#')[0].split('?')[0] + (ancora || '') : location.origin + location.pathname + (ancora || '');
+    const dados = { title: 'Escola Bíblica · IP Calvário', text: titulo ? `Escola Bíblica: ${titulo}` : 'Escola Bíblica da IP Calvário', url };
+    try {
+      if (navigator.share) { await navigator.share(dados); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); avisar('Link copiado'); }
+    catch (e) { window.prompt('Copie o link:', url); }
+  }
+
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-compartilhar]');
+    if (c) { e.preventDefault(); compartilhar(c.dataset.compartilhar, c.dataset.titulo); return; }
+    const ab = e.target.closest('[data-abrir-curso]');
+    if (ab) { abrirCurso(ab.dataset.abrirCurso); return; }
+    const f = e.target.closest('[data-filtro]');
+    if (f) {
+      document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', String(b === f)));
+      document.querySelectorAll('.curso-grade').forEach(b => { b.hidden = f.dataset.filtro !== 'todos' && b.dataset.trilha !== f.dataset.filtro; });
+      return;
+    }
+    if (e.target.closest('.fechar') || e.target.id === 'detalhe-curso') fecharCurso();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCurso(); });
+  $('#compartilhar-topo').addEventListener('click', () => compartilhar(location.hash, ''));
+  window.addEventListener('hashchange', rotear);
+
+  renderInicio(); renderPlano(); renderAno2027(); renderCincoAnos(); renderParticipar();
+  rotear();
+})();
+</script>
+</body>
+</html>
