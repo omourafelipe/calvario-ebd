@@ -386,7 +386,13 @@
       'Esse caminho aparece de forma explícita na trilha O que cremos, que segue a ordem da Confissão de Westminster. Nas outras trilhas ele funciona como lente: a teologia bíblica percorre o enredo da Escritura, e a Introdução à Cosmovisão apresenta o esquema logo no primeiro ano, para que o aluno o use como mapa depois.',
     ],
     espiral: 'Em cada ano passamos pelas quatro trilhas, e cada volta retoma os mesmos temas com mais profundidade, como numa espiral.',
-    conversam: 'A trilha Nuvem de Testemunhas dialoga com O que cremos no mesmo ano. No Ano 2, a Trindade encontra Niceia e os credos. No Ano 3, o estudo do homem e do pecado encontra Agostinho e Pelágio. No Ano 4, a salvação encontra a Reforma e a justificação. No Ano 5, as últimas coisas encontram as missões modernas e a IPB.',
+    conversam: 'A trilha Nuvem de Testemunhas dialoga com O que cremos no mesmo ano. Toque em um curso para ver o que vamos estudar.',
+    pares: [
+      'a Trindade encontra Niceia e os credos',
+      'o estudo do homem e do pecado encontra Agostinho e Pelágio',
+      'a salvação encontra a Reforma e a justificação',
+      'as últimas coisas encontram as missões modernas e a IPB',
+    ],
     leiturasIntro: 'As indicações de leitura servem a quem deseja aprofundar o estudo. Nenhum livro é obrigatório, e ninguém precisa tê-los para acompanhar as aulas. Toque em um livro para ver do que ele trata e em que aula entra.',
     assinatura: 'Presb. Felipe Moura',
   };
