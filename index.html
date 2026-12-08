@@ -37,6 +37,7 @@ button{font:inherit;color:inherit}
 .rotulo.traco::before{content:"";display:inline-block;width:18px;height:2px;background:var(--teal);vertical-align:middle;margin-right:8px}
 .secundario{color:var(--cinza)}
 .lead{font-size:18px;line-height:1.5}
+a.vers{text-decoration:none}a.vers:active{background:var(--teal);color:#fff}
 .vers{display:inline-block;background:var(--vers-fundo);color:var(--teal-escuro);font:700 12.5px/1 var(--texto);padding:4px 7px;border-radius:5px;white-space:nowrap;vertical-align:1px}
 
 /* Cabeçalho */
@@ -119,15 +120,32 @@ section.secao[hidden]{display:none}
 .lista-quad li i{flex:0 0 10px;height:10px;border-radius:2px;transform:translateY(1px)}
 
 /* 2027 */
-.linha-ano{display:grid;grid-template-columns:repeat(49,1fr);gap:2px;margin:14px 0 6px}
-.linha-ano span{height:26px;border-radius:2px}
-.linha-ano span.folga{background:repeating-linear-gradient(45deg,#E4E0D6 0 3px,#F3F0E8 3px 6px)}
-.linha-ano span.hoje{outline:2px solid var(--tinta);outline-offset:1px}
+.calendario{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:14px 0 6px}
+.dia{min-height:46px;border-radius:8px;border:0;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
+.dia b{font:700 16px/1 var(--titulo)}
+.dia small{font:600 10px/1.2 var(--texto);opacity:.85;margin-top:2px}
+.dia.passado{opacity:.45}
+.dia.folga{background:repeating-linear-gradient(45deg,#E4E0D6 0 4px,#F3F0E8 4px 8px);color:var(--cinza)}
+.dia.hoje{outline:3px solid var(--tinta);outline-offset:2px;opacity:1}
 .meses{display:flex;justify-content:space-between;font-size:11px;color:var(--cinza)}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .legenda i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .aviso{font-size:13.5px;color:var(--cinza);font-style:italic;margin-top:10px}
+.mapa-livros{display:grid;gap:18px;margin-top:14px}
+@media (min-width:760px){.mapa-livros{grid-template-columns:1fr 1fr}}
+.testamento h3{font-size:18px;margin-bottom:6px}
+.grupo-livros{margin-top:10px}
+.grupo-livros > span{display:block;font-size:13px;font-weight:600;color:var(--cinza);margin-bottom:5px}
+.livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+.livro{min-height:44px;border:1.5px solid var(--c3);background:var(--branco);color:var(--c3);border-radius:8px;font:700 14px/1 var(--titulo);cursor:pointer;padding:0}
+.livro.lido{background:var(--c3);color:#fff}
+.livro.atual{outline:3px solid var(--teal);outline-offset:2px}
+.livro[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+#livro-detalhe{position:sticky;bottom:calc(var(--nav) + 8px);margin-top:14px;background:var(--branco);border:1px solid var(--filete);border-left:5px solid var(--c3);border-radius:12px;padding:14px 16px;box-shadow:0 6px 20px rgba(27,35,33,.08)}
+@media (min-width:900px){#livro-detalhe{bottom:12px}}
+#livro-detalhe h3{font-size:21px;margin:0 0 4px}
+#livro-detalhe .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 details.curso{background:var(--branco);border:1px solid var(--filete);border-radius:18px;margin-top:14px;overflow:hidden}
 details.curso > summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 details.curso > summary::-webkit-details-marker{display:none}
@@ -171,6 +189,31 @@ ol.aulas li.folga-li{grid-template-columns:56px 1fr;color:var(--cinza);font-styl
 .curso-grade[hidden]{display:none}
 .conversam{background:var(--boas-vindas);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:24px;font-size:15px}
 
+/* Leituras */
+.estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin-top:18px}
+@media (max-width:420px){.estante{grid-template-columns:1fr 1fr}}
+.livro-ref{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.livro-ref[hidden]{display:none}
+.capa{aspect-ratio:2/3;width:100%;border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:0 1px 2px rgba(27,35,33,.18),0 10px 22px -12px rgba(27,35,33,.45);background:#ECE9E1;position:relative}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
+.capa-prov{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:16px 14px 14px 18px;color:#fff}
+.capa-prov b{font:700 18px/1.08 var(--titulo);letter-spacing:-.01em}
+.capa-prov span{font-size:12px;font-weight:600;opacity:.9}
+.livro-ref .t{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.livro-ref .a{font-size:13px;color:var(--cinza);margin-top:-4px}
+.livro-ref .onde{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.livro-ref .onde i{width:8px;height:8px;border-radius:50%;flex:none}
+.folha-livro{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:22px 20px 6px;align-items:end}
+.folha-livro .capa{box-shadow:0 10px 24px -10px rgba(27,35,33,.5)}
+.folha-livro h3{font-size:22px}
+.folha-livro .sub{color:var(--cinza);font-size:14px;margin-top:4px}
+.folha-livro .aut{font-weight:600;margin-top:8px}
+.onde-lista{list-style:none;padding:0;margin:6px 0 0}
+.onde-lista li{padding:8px 0;border-top:1px solid var(--filete)}
+.onde-lista a{font-weight:600}
+.link-livro{border:0;background:none;padding:0;font:inherit;color:var(--teal-escuro);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
 /* Painel de detalhe */
 #detalhe-curso{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(27,35,33,.45)}
 #detalhe-curso[hidden]{display:none}
@@ -185,10 +228,6 @@ ol.aulas li.folga-li{grid-template-columns:56px 1fr;color:var(--cinza);font-styl
 .caixa-ref p{margin:0 0 8px}
 .fechar{position:sticky;top:0;float:right;margin:12px 12px 0 0;z-index:2;border:0;background:rgba(255,255,255,.9);border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
 
-/* Participar */
-.participar h3{color:var(--teal-escuro);font-size:19px;margin:22px 0 6px}
-.boas-vindas{background:var(--boas-vindas);border-left:4px solid var(--teal);border-radius:0 14px 14px 0;padding:18px;margin-top:26px}
-.boas-vindas .destaque{font:700 26px/1.1 var(--titulo);color:var(--teal-escuro);margin-bottom:10px}
 
 footer.rodape{border-top:1px solid var(--filete);padding:18px 0 30px;font-size:13px;color:var(--cinza)}
 footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -218,7 +257,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
     <li><a href="#plano" data-aba="plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>O plano</a></li>
     <li><a href="#ano2027" data-aba="ano2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2027</a></li>
     <li><a href="#cinco-anos" data-aba="cinco-anos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Cinco anos</a></li>
-    <li><a href="#participar" data-aba="participar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Participar</a></li>
+    <li><a href="#leituras" data-aba="leituras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Leituras</a></li>
   </ul>
 </nav>
 
@@ -227,7 +266,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
   <section class="secao" id="sec-plano" hidden></section>
   <section class="secao" id="sec-ano2027" hidden></section>
   <section class="secao" id="sec-cinco-anos" hidden></section>
-  <section class="secao" id="sec-participar" hidden></section>
+  <section class="secao" id="sec-leituras" hidden></section>
 </main>
 
 <footer class="rodape"><div class="wrap"><span>Igreja Presbiteriana Calvário</span><span>@calvario_ipb</span></div></footer>
@@ -239,7 +278,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
 <script src="logica.js"></script>
 <script>
 (function () {
-  const { trilhas, anos, cursos2027, folgas, grade, textos } = window.EBD;
+  const { trilhas, anos, cursos2027, folgas, grade, livros, bibliografia2027, textos } = window.EBD;
   const L = window.Logica;
   const $ = s => document.querySelector(s);
   const trilhaPor = id => trilhas.find(t => t.id === id);
@@ -251,8 +290,20 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // {Mt 5.3–12} vira etiqueta de versículo
-  const txt = s => esc(s).replace(/\{([^}]+)\}/g, '<span class="vers">$1</span>');
-  const vers = ref => `<span class="vers">${esc(ref)}</span>`;
+  // Cada referência vira etiqueta; com sigla conhecida, a etiqueta abre o texto na NAA.
+  // 'Cl 1.15–20; 3.17' → duas etiquetas, a segunda herda o livro da primeira.
+  const vers = ref => {
+    let livro = '';
+    return String(ref).split(/;\s*/).map(parte => {
+      const m = parte.match(/^([1-3]?\s?[A-Za-zÀ-ú]+)\s/);
+      if (m) livro = m[1]; 
+      const url = L.linkVersiculo(m ? parte : `${livro} ${parte}`, window.EBD);
+      return url
+        ? `<a class="vers" href="${url}" target="_blank" rel="noopener" aria-label="Ler ${esc(m ? parte : livro + ' ' + parte)} na NAA">${esc(parte)}</a>`
+        : `<span class="vers">${esc(parte)}</span>`;
+    }).join(' ');
+  };
+  const txt = s => esc(s).replace(/\{([^}]+)\}/g, (_, r) => vers(r.replace(/&amp;/g, '&')));
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const MESES_C = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const dataLonga = iso => { const d = L.paraData(iso); return `${d.getDate()} de ${MESES[d.getMonth()]}`; };
@@ -396,11 +447,35 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
     cursos2027.forEach(c => c.aulas.forEach(a => { mapa[a.data] = c.id; }));
     folgas.forEach(f => { mapa[f.data] = 'folga'; });
     const domingos = Object.keys(mapa).sort();
-    const linha = domingos.map(d => {
-      const v = mapa[d];
-      const titulo = v === 'folga' ? `${dataLonga(d)}: sem aula (${folgas.find(f => f.data === d).motivo})` : `${dataLonga(d)}: Curso ${v}`;
-      return `<span class="${v === 'folga' ? 'folga' : ''}${d === alvo ? ' hoje' : ''}" style="${v === 'folga' ? '' : `background:${corCurso(v)}`}" title="${esc(titulo)}"></span>`;
+    const aulaDe = {};
+    cursos2027.forEach(c => c.aulas.forEach(a => { aulaDe[a.data] = { c, a }; }));
+    const calendario = domingos.map(d => {
+      const dia = L.paraData(d);
+      const rot = `<b>${dia.getDate()}</b><small>${MESES_C[dia.getMonth()]}</small>`;
+      const cls = `${d === alvo ? ' hoje' : ''}${d < HOJE && d !== alvo ? ' passado' : ''}`;
+      if (mapa[d] === 'folga') {
+        const f = folgas.find(x => x.data === d);
+        return `<button class="dia folga${cls}" type="button" data-folga="${esc(`${dataLonga(d)}: sem aula (${f.motivo})`)}" aria-label="${esc(`${dataLonga(d)}, sem aula: ${f.motivo}`)}">${rot}</button>`;
+      }
+      const { c, a } = aulaDe[d];
+      return `<a class="dia${cls}" href="#aula-${c.id}-${a.n}" style="background:${corCurso(c.id)}" aria-label="${esc(`${dataLonga(d)}: ${c.titulo}, aula ${a.n}, ${a.tema}`)}">${rot}</a>`;
     }).join('');
+
+    // Mapa dos 66 livros (Panorama)
+    const pan = cursos2027[2];
+    const grupos = [];
+    livros.forEach((l, i) => {
+      let g = grupos.find(x => x.nome === l.grupo);
+      if (!g) grupos.push(g = { nome: l.grupo, testamento: l.testamento, itens: [] });
+      g.itens.push({ l, i });
+    });
+    const tile = ({ l, i }) => {
+      const aula = pan.aulas[l.aula - 1];
+      const cls = `${aula.data <= HOJE ? ' lido' : ''}${aula.data === alvo ? ' atual' : ''}`;
+      return `<button class="livro${cls}" type="button" data-livro="${i}" aria-label="${esc(`${l.nome}, aula ${l.aula}`)}">${esc(l.sigla)}</button>`;
+    };
+    const mapaLivros = ['AT', 'NT'].map(t => `<div class="testamento"><h3>${t === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</h3>
+      ${grupos.filter(g => g.testamento === t).map(g => `<div class="grupo-livros"><span>${esc(g.nome)}</span><div class="livros">${g.itens.map(tile).join('')}</div></div>`).join('')}</div>`).join('');
 
     const cursoHTML = c => {
       const linhas = [];
@@ -416,7 +491,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         if (a.bloco && a.bloco !== blocoAtual) { blocoAtual = a.bloco; linhas.push(`<li class="subbloco" style="display:block;padding:14px 0 6px">${a.bloco === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</li>`); }
         linhas.push(`<li id="aula-${c.id}-${a.n}" class="${a.data === alvo ? 'atual' : ''}">
           <div class="data">${dataCurta(a.data)}<small>Aula ${a.n}</small></div>
-          <div><div class="tema">${esc(a.tema)}</div><div class="det">${a.texto ? vers(a.texto) + ' · ' : ''}Para ler: ${esc(a.leitura)}</div></div>
+          <div><div class="tema">${esc(a.tema)}</div><div class="det">${a.texto ? vers(a.texto) + ' · ' : ''}Para ler: ${(() => { const b = bibliografia2027.find(x => x.cursos.some(k => k.curso === c.id && k.aula === a.n)); return b ? `<button class="link-livro" type="button" data-livro-ref="${b.id}">${esc(a.leitura)}</button>` : esc(a.leitura); })()}</div></div>
           <button class="compart-mini" type="button" data-compartilhar="#aula-${c.id}-${a.n}" data-titulo="${esc(a.tema)}" aria-label="Enviar a aula ${a.n}">${ICONE_ENVIAR}</button></li>`);
       });
       const aberto = alvo && c.aulas.some(a => a.data === alvo);
@@ -446,11 +521,19 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         <span class="rotulo traco">O ano em um quadro</span>
         <h2>49 domingos, 45 aulas</h2>
         <p>${txt(textos.ano2027.quadro)}</p>
-        <div class="linha-ano" role="img" aria-label="Domingos de 24 de janeiro a 26 de dezembro de 2027, por curso, com quatro domingos sem aula">${linha}</div>
-        <div class="meses"><span>jan</span><span>abr</span><span>jul</span><span>out</span><span>dez</span></div>
+        <p class="secundario">Toque em um domingo para ir à aula.</p>
+        <div class="calendario">${calendario}</div>
         <div class="legenda">${cursos2027.map(c => `<span><i style="background:${corCurso(c.id)}"></i>${esc(c.titulo)}</span>`).join('')}
           <span><i style="background:repeating-linear-gradient(45deg,#E4E0D6 0 3px,#F3F0E8 3px 6px)"></i>Sem aula: ${folgas.map(f => `${dataCurta(f.data)} (${esc(f.motivo)})`).join(', ')}</span></div>
         <p class="aviso">Datas podem ter pequenos ajustes ao longo do ano.</p>
+      </div>
+
+      <div class="bloco">
+        <span class="rotulo traco">Panorama da Bíblia</span>
+        <h2>A Bíblia inteira em 24 aulas</h2>
+        <p class="secundario">Toque em um livro para ver em que domingo ele é estudado. Os livros já estudados ficam preenchidos.</p>
+        <div class="mapa-livros">${mapaLivros}</div>
+        <div id="livro-detalhe" aria-live="polite"><p class="secundario" style="margin:0">Nenhum livro escolhido.</p></div>
       </div>
 
       <div class="bloco">
@@ -459,6 +542,19 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         <p class="secundario">Toque em um curso para ver as aulas, o texto bíblico e o que ler antes.</p>
         ${cursos2027.map(cursoHTML).join('')}
       </div></div>`;
+  }
+
+  function mostrarLivro(i, botao) {
+    const l = livros[i];
+    const aula = cursos2027[2].aulas[l.aula - 1];
+    const ja = aula.data < HOJE ? 'Estudado em' : (aula.data === HOJE ? 'Estudado hoje,' : 'Será estudado em');
+    document.querySelectorAll('.livro[aria-pressed]').forEach(b => b.removeAttribute('aria-pressed'));
+    botao.setAttribute('aria-pressed', 'true');
+    $('#livro-detalhe').innerHTML = `<span class="secundario" style="font-size:13px">${esc(l.grupo)}</span>
+      <h3>${esc(l.nome)}</h3>
+      <div>${ja} ${dataLonga(aula.data)} · <b>Aula ${l.aula}</b>: ${esc(aula.tema)}</div>
+      <div class="acoes"><a class="btn" href="#aula-3-${l.aula}">Ver a aula</a>
+        <a class="btn claro" href="https://www.bible.com/bible/1840/${l.usfm}.1.NAA" target="_blank" rel="noopener">Ler ${esc(l.nome)} na NAA</a></div>`;
   }
 
   /* ---------- Cinco anos ---------- */
@@ -511,24 +607,59 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
   }
   function fecharCurso() { $('#detalhe-curso').hidden = true; document.body.style.overflow = ''; }
 
-  /* ---------- Participar ---------- */
-  function renderParticipar() {
-    $('#sec-participar').innerHTML = `<div class="wrap participar">
-      <span class="rotulo traco">Participar</span>
-      <h2 style="margin:8px 0 6px">Como participar</h2>
-      ${textos.comoParticipar.map(c => `<h3>${esc(c.titulo)}</h3><p>${txt(c.texto)}</p>`).join('')}
-      <div class="bloco"><span class="rotulo traco">Do domingo à semana</span><h2>Escola Bíblica e Pequenos Grupos</h2>
-        ${textos.semana.map(p => `<p>${txt(p)}</p>`).join('')}</div>
-      <div class="bloco"><span class="rotulo traco">Perguntas frequentes</span><h2>Dúvidas comuns</h2>
-        ${textos.perguntas.map(q => `<h3>${esc(q.pergunta)}</h3><p>${txt(q.resposta)}</p>`).join('')}</div>
-      <div class="boas-vindas">
-        <div class="destaque">${txt(textos.convite[0])}</div>
-        ${textos.convite.slice(1).map(p => `<p>${txt(p)}</p>`).join('')}
+  /* ---------- Leituras ---------- */
+  const TIPO = { principal: 'Leitura principal', complementar: 'Leitura complementar' };
+  const ondeCurto = c => c.aula ? `Curso ${c.curso} · aula ${c.aula}` : `Curso ${c.curso} · ${c.tipo}`;
+  const capaHTML = b => {
+    const cor = corCurso(b.cursos[0].curso);
+    return `<div class="capa">${b.capa
+      ? `<img src="${esc(b.capa)}" alt="Capa de ${esc(b.titulo)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'capa-prov',style:'background:${cor}',innerHTML:this.dataset.prov}))" data-prov="${esc(`<b>${esc(b.titulo)}</b><span>${esc(b.autor)}</span>`)}">`
+      : `<div class="capa-prov" style="background:${cor}"><b>${esc(b.titulo)}</b><span>${esc(b.autor)}</span></div>`}</div>`;
+  };
+  function renderLeituras() {
+    $('#sec-leituras').innerHTML = `<div class="wrap">
+      <span class="rotulo traco">Leituras de 2027</span>
+      <h2 style="margin:8px 0 14px">Os livros do ano</h2>
+      <p class="lead">${txt(textos.leiturasIntro)}</p>
+      <div class="filtros" role="group" aria-label="Filtrar por curso">
+        <button class="chip" type="button" data-filtro-livro="todos" aria-pressed="true">Todos</button>
+        ${cursos2027.map(c => `<button class="chip" type="button" data-filtro-livro="${c.id}" aria-pressed="false"><i style="background:${corCurso(c.id)}"></i>${esc(c.titulo)}</button>`).join('')}
+      </div>
+      <div class="estante">${bibliografia2027.map(b => `
+        <button class="livro-ref" type="button" data-livro-ref="${b.id}" data-cursos="${b.cursos.map(c => c.curso).join(' ')}">
+          ${capaHTML(b)}
+          <span class="t">${esc(b.titulo)}</span>
+          <span class="a">${esc(b.autor)}</span>
+          <span class="onde"><i style="background:${corCurso(b.cursos[0].curso)}"></i>${esc(ondeCurto(b.cursos[0]))}</span>
+        </button>`).join('')}</div>
+    </div>`;
+  }
+  function abrirLivro(id) {
+    const b = bibliografia2027.find(x => x.id === id);
+    if (!b) return false;
+    const onde = b.cursos.map(c => {
+      const curso = cursos2027.find(x => x.id === c.curso);
+      const alvo = c.aula ? `#aula-${c.curso}-${c.aula}` : `#ano2027`;
+      const aula = c.aula ? curso.aulas[c.aula - 1] : null;
+      return `<li><a href="${alvo}">Curso ${c.curso} · ${esc(curso.titulo)}${aula ? ` · aula ${c.aula}: ${esc(aula.tema)} (${dataCurta(aula.data)})` : ''}</a><div class="secundario" style="font-size:13px">${TIPO[c.tipo]}</div></li>`;
+    }).join('');
+    const painel = $('#detalhe-curso');
+    painel.innerHTML = `<div class="folha">
+      <button class="fechar" type="button" aria-label="Fechar">×</button>
+      <div class="folha-livro">${capaHTML(b)}
+        <div><h3 id="detalhe-titulo">${esc(b.titulo)}</h3>${b.subtitulo ? `<div class="sub">${esc(b.subtitulo)}</div>` : ''}<div class="aut">${esc(b.autor)}</div></div></div>
+      <div class="conteudo">
+        <p>${txt(b.descricao)}</p>
+        <h4>Onde aparece</h4><ul class="onde-lista">${onde}</ul>
       </div></div>`;
+    painel.hidden = false;
+    document.body.style.overflow = 'hidden';
+    painel.querySelector('.fechar').focus();
+    return true;
   }
 
   /* ---------- Navegação ---------- */
-  const ABAS = ['inicio', 'plano', 'ano2027', 'cinco-anos', 'participar'];
+  const ABAS = ['inicio', 'plano', 'ano2027', 'cinco-anos', 'leituras'];
   function mostrar(aba) {
     ABAS.forEach(a => { $('#sec-' + a).hidden = a !== aba; });
     document.querySelectorAll('nav.abas a').forEach(a => {
@@ -550,6 +681,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
       } else window.scrollTo(0, 0);
       return;
     }
+    if ((m = h.match(/^livro-(.+)$/))) { mostrar('leituras'); if (abrirLivro(m[1])) return; }
     if ((m = h.match(/^curso-(\d)-(T\d)$/))) { mostrar('cinco-anos'); abrirCurso(`${m[1]}-${m[2]}`); return; }
     mostrar('inicio');
   }
@@ -575,19 +707,31 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
     if (c) { e.preventDefault(); compartilhar(c.dataset.compartilhar, c.dataset.titulo); return; }
     const ab = e.target.closest('[data-abrir-curso]');
     if (ab) { abrirCurso(ab.dataset.abrirCurso); return; }
+    const lr = e.target.closest('[data-livro-ref]');
+    if (lr) { abrirLivro(lr.dataset.livroRef); return; }
+    const fl = e.target.closest('[data-filtro-livro]');
+    if (fl) {
+      document.querySelectorAll('[data-filtro-livro]').forEach(b => b.setAttribute('aria-pressed', String(b === fl)));
+      document.querySelectorAll('.livro-ref').forEach(b => { b.hidden = fl.dataset.filtroLivro !== 'todos' && !b.dataset.cursos.split(' ').includes(fl.dataset.filtroLivro); });
+      return;
+    }
+    const fg = e.target.closest('[data-folga]');
+    if (fg) { avisar(fg.dataset.folga); return; }
+    const lv = e.target.closest('[data-livro]');
+    if (lv) { mostrarLivro(Number(lv.dataset.livro), lv); return; }
     const f = e.target.closest('[data-filtro]');
     if (f) {
       document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', String(b === f)));
       document.querySelectorAll('.curso-grade').forEach(b => { b.hidden = f.dataset.filtro !== 'todos' && b.dataset.trilha !== f.dataset.filtro; });
       return;
     }
-    if (e.target.closest('.fechar') || e.target.id === 'detalhe-curso') fecharCurso();
+    if (e.target.closest('.fechar') || e.target.id === 'detalhe-curso' || e.target.closest('#detalhe-curso a[href^="#"]')) fecharCurso();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCurso(); });
   $('#compartilhar-topo').addEventListener('click', () => compartilhar(location.hash, ''));
   window.addEventListener('hashchange', rotear);
 
-  renderInicio(); renderPlano(); renderAno2027(); renderCincoAnos(); renderParticipar();
+  renderInicio(); renderPlano(); renderAno2027(); renderCincoAnos(); renderLeituras();
   rotear();
 })();
 </script>
