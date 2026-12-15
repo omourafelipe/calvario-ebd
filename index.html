@@ -101,6 +101,7 @@ section.secao[hidden]{display:none}
 .mini-cursos{display:flex;gap:4px}
 .mini-cursos i{height:12px;border-radius:3px}
 
+.leia .apoio{display:block;font-size:14px;color:var(--cinza);margin-top:2px}
 /* O plano */
 .carta p{font-size:16.5px}
 .assinatura{font-style:italic;color:var(--cinza)}
@@ -322,6 +323,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
   const dataCurta = iso => { const d = L.paraData(iso); return `${String(d.getDate()).padStart(2, '0')} ${MESES_C[d.getMonth()]}`; };
   const diasAte = iso => Math.round((L.paraData(iso) - L.paraData(HOJE)) / 864e5);
   const plural = (lista, um, varios) => lista.length > 1 ? varios : um;
+  const linkLeitura = (texto, ref) => ref ? `<button class="link-livro" type="button" data-livro-ref="${ref}">${esc(texto)}</button>` : esc(texto);
   const leituras = (rotuloUm, rotuloVarios, lista) => lista && lista.length ? `<p><b>${plural(lista, rotuloUm, rotuloVarios)}:</b> ${lista.map(esc).join('; ')}</p>` : '';
   const ICONE_ENVIAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>';
 
@@ -335,7 +337,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
       <div class="secundario">${esc(curso.titulo)}</div>
       <h3>${esc(aula.tema)}</h3>
       <div class="meta">${aula.texto ? vers(aula.texto) : ''}</div>
-      <div class="leia"><b>Para ler antes</b>${esc(aula.leitura)}</div>
+      <div class="leia"><b>Para ler antes</b>${esc(aula.leitura)}${aula.apoio ? `<span class="apoio">Apoio: ${esc(aula.apoio)}</span>` : ''}</div>
       <div class="acoes"><a class="btn" href="#aula-${curso.id}-${aula.n}">Ver no calendário</a>
         <button class="btn claro" type="button" data-compartilhar="#aula-${curso.id}-${aula.n}" data-titulo="${esc(aula.tema)}">${ICONE_ENVIAR} Enviar</button></div>`;
 
@@ -517,7 +519,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         if (a.bloco && a.bloco !== blocoAtual) { blocoAtual = a.bloco; linhas.push(`<li class="subbloco" style="display:block;padding:14px 0 6px">${a.bloco === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</li>`); }
         linhas.push(`<li id="aula-${c.id}-${a.n}" class="${a.data === alvo ? 'atual' : ''}">
           <div class="data">${dataCurta(a.data)}<small>Aula ${a.n}</small></div>
-          <div><div class="tema">${esc(a.tema)}</div><div class="det">${a.texto ? vers(a.texto) + ' · ' : ''}Para ler: ${(() => { const b = bibliografia2027.find(x => x.cursos.some(k => k.curso === c.id && k.aula === a.n)); return b ? `<button class="link-livro" type="button" data-livro-ref="${b.id}">${esc(a.leitura)}</button>` : esc(a.leitura); })()}</div></div>
+          <div><div class="tema">${esc(a.tema)}</div><div class="det">${a.texto ? vers(a.texto) + ' · ' : ''}Para ler: ${linkLeitura(a.leitura, a.ref)}${a.apoio ? ` · Apoio: ${linkLeitura(a.apoio, a.apoioRef)}` : ''}</div></div>
           <button class="compart-mini" type="button" data-compartilhar="#aula-${c.id}-${a.n}" data-titulo="${esc(a.tema)}" aria-label="Enviar a aula ${a.n}">${ICONE_ENVIAR}</button></li>`);
       });
       const aberto = alvo && c.aulas.some(a => a.data === alvo);
@@ -557,7 +559,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
       <div class="bloco">
         <span class="rotulo traco">Panorama da Bíblia</span>
         <h2>A Bíblia inteira em 24 aulas</h2>
-        <p class="secundario">Toque em um livro para ver em que domingo ele é estudado. Os livros já estudados ficam preenchidos.</p>
+        <p class="secundario">Toque em um livro para ver em que domingo ele é estudado. Os livros já estudados ficam preenchidos. No Antigo Testamento, o curso segue a ordem da Bíblia hebraica: Lei, Profetas e Escritos.</p>
         <div class="mapa-livros">${mapaLivros}</div>
         <div id="livro-detalhe" aria-live="polite"><p class="secundario" style="margin:0">Nenhum livro escolhido.</p></div>
       </div>
