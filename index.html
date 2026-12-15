@@ -106,18 +106,30 @@ section.secao[hidden]{display:none}
 .assinatura{font-style:italic;color:var(--cinza)}
 .assinatura b{display:block;font-style:normal;color:var(--tinta);margin-top:4px}
 .espiral-bloco{display:grid;gap:18px;align-items:center}
-@media (min-width:640px){.espiral-bloco{grid-template-columns:220px 1fr}}
-.espiral-bloco svg{width:200px;height:200px;margin:0 auto;display:block}
+@media (min-width:640px){.espiral-bloco{grid-template-columns:300px 1fr}}
+.espiral-bloco svg{width:100%;max-width:300px;height:auto;margin:0 auto;display:block}
+.ponto{cursor:pointer;outline:none}
+.ponto .anel{fill:none;stroke:var(--tinta);stroke-width:2;opacity:0}
+.ponto[aria-pressed="true"] .anel,.ponto:focus-visible .anel{opacity:1}
+.ponto text{font:700 7.5px/1 var(--texto);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.espiral-legenda{background:var(--branco);border:1px solid var(--filete);border-left:6px solid;border-radius:12px;padding:12px 14px;margin-top:12px}
+.espiral-legenda small{display:block;font-size:13px;color:var(--cinza)}
+.espiral-legenda b{display:block;font-size:17px;line-height:1.3;margin:2px 0 8px}
+.espiral-legenda a{font-weight:600;color:var(--teal-escuro)}
 .trilha{border-top:4px solid;padding:14px 0 6px;margin-top:18px}
 .trilha h3{font-size:22px;margin:4px 0 2px}
 .trilha .sub{color:var(--cinza);font-style:italic;margin-bottom:8px}
-.arco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
-.arco div{background:var(--branco);border:1px solid var(--filete);border-radius:12px;padding:12px 8px;text-align:center}
-.arco b{display:block;font:700 26px/1 var(--titulo);color:var(--teal)}
-.arco span{font-size:11.5px;overflow-wrap:anywhere;font-weight:600}
-.lista-quad{list-style:none;padding:0;margin:10px 0}
-.lista-quad li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
-.lista-quad li i{flex:0 0 10px;height:10px;border-radius:2px;transform:translateY(1px)}
+.ver-trilha{display:inline-block;font-weight:600;color:var(--teal-escuro);padding:6px 0}
+.arco{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px}
+.arco a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;background:var(--branco);border:1px solid var(--filete);border-radius:12px;padding:10px 14px;color:var(--tinta);text-decoration:none}
+.arco b{font:700 28px/1 var(--titulo);color:var(--teal);text-align:center}
+.arco .tema{font-weight:600;font-size:16px;white-space:nowrap}
+.arco .civil{font-size:13px;color:var(--cinza)}
+.pares{display:grid;gap:14px;margin-top:12px}
+.par small{display:block;font-size:13px;color:var(--cinza);margin-bottom:6px}
+.par-cursos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.par-cursos a{display:block;background:var(--branco);border:1px solid var(--filete);border-left:5px solid;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.3;color:var(--tinta);text-decoration:none}
+.ano{scroll-margin-top:110px}
 
 /* 2027 */
 .calendario{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:14px 0 6px}
@@ -388,27 +400,36 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
 
   /* ---------- O plano ---------- */
   function espiralSVG() {
-    const cx = 100, cy = 100, pts = [];
-    for (let a = 0; a <= 6 * Math.PI; a += 0.08) {
-      const r = 14 + a * 4.4;
-      pts.push(`${(cx + r * Math.cos(a - Math.PI / 2)).toFixed(1)},${(cy + r * Math.sin(a - Math.PI / 2)).toFixed(1)}`);
-    }
+    const c = 110, k = 2.9, r0 = 10, pos = a => [c + (r0 + a * k) * Math.cos(a - Math.PI / 2), c + (r0 + a * k) * Math.sin(a - Math.PI / 2)];
+    const pts = [];
+    for (let a = 0; a <= 10 * Math.PI; a += 0.06) pts.push(pos(a).map(v => v.toFixed(1)).join(','));
+    const raios = [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 - Math.PI / 2; return `<line x1="${c}" y1="${c}" x2="${(c + 106 * Math.cos(a)).toFixed(1)}" y2="${(c + 106 * Math.sin(a)).toFixed(1)}" stroke="#1B2321" stroke-opacity=".08"/>`; }).join('');
     let pontos = '';
-    for (let i = 0; i < 12; i++) {
-      const a = (i + 0.5) * (Math.PI / 2);
-      const r = 14 + a * 4.4;
-      const x = cx + r * Math.cos(a - Math.PI / 2), y = cy + r * Math.sin(a - Math.PI / 2);
-      const cor = trilhas[i % 4].cor;
-      pontos += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${cor}" opacity=".18"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${cor}"/>`;
+    for (let i = 0; i < 20; i++) {
+      const [x, y] = pos((i + 0.5) * Math.PI / 2), t = trilhas[i % 4], ano = Math.floor(i / 4) + 1;
+      const g = grade.find(q => q.ano === ano && q.trilha === t.id);
+      pontos += `<g class="ponto" data-ponto="${ano}-${t.id}" role="button" tabindex="0" aria-pressed="${i === 0}" aria-label="Ano ${ano}, ${esc(t.nome)}: ${esc(g.titulo)}">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent"/>
+        <circle class="anel" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${t.cor}"/>
+        <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${t.corTexto}">${ano}</text></g>`;
     }
-    const guias = [30, 55, 80].map(r => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="#1B2321" stroke-opacity=".1"/>`).join('');
-    const raios = [0, 1, 2, 3].map(i => { const a = i * Math.PI / 2 - Math.PI / 2; return `<line x1="100" y1="100" x2="${(100 + 96 * Math.cos(a)).toFixed(1)}" y2="${(100 + 96 * Math.sin(a)).toFixed(1)}" stroke="#1B2321" stroke-opacity=".1"/>`; }).join('');
-    return `<svg viewBox="0 0 200 200" role="img" aria-label="Espiral: a cada ano as quatro trilhas voltam com mais profundidade">${guias}${raios}
-      <polyline points="${pts.join(' ')}" fill="none" stroke="#1B2321" stroke-opacity=".42" stroke-width="1.4"/>${pontos}</svg>`;
+    return `<svg viewBox="0 0 220 220" role="group" aria-label="Espiral dos vinte cursos: a cada ano as quatro trilhas voltam com mais profundidade">${raios}
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#1B2321" stroke-opacity=".3" stroke-width="1.2"/>${pontos}</svg>`;
+  }
+  function legendaEspiral(chave) {
+    const [ano, trilha] = chave.split('-');
+    const g = grade.find(x => x.ano === Number(ano) && x.trilha === trilha), t = trilhaPor(trilha);
+    const el = $('#espiral-legenda');
+    el.style.borderLeftColor = t.cor;
+    el.innerHTML = `<small>Ano ${g.ano} · ${g.anoCivil} · ${t.trimestre} · ${esc(t.nome)}</small><b>${esc(g.titulo)}</b><a href="#curso-${g.ano}-${g.trilha}">Ver o curso</a>`;
+    document.querySelectorAll('#sec-plano .ponto').forEach(p => p.setAttribute('aria-pressed', String(p.dataset.ponto === chave)));
   }
 
   function renderPlano() {
-    const arco = [{ ano: 1, momento: 'Fundamentos' }].concat(anos.slice(1).map(a => ({ ano: a.ano, momento: a.tema })));
+    const arco = anos.map(a => ({ ano: a.ano, civil: a.anoCivil, momento: a.ano === 1 ? 'Fundamentos' : a.tema }));
+    const tituloDe = (ano, tr) => grade.find(x => x.ano === ano && x.trilha === tr).titulo;
+    const t2 = trilhaPor('T2'), t4 = trilhaPor('T4');
     $('#sec-plano').innerHTML = `<div class="wrap">
       <span class="rotulo traco">O plano</span>
       <h2 style="margin:8px 0 14px">Um caminho de cinco anos</h2>
@@ -422,21 +443,26 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         <span class="rotulo traco">Como o currículo funciona</span>
         <h2>Quatro trilhas em espiral</h2>
         <div class="espiral-bloco">${espiralSVG()}
-          <div><p>${txt(textos.espiral)}</p>
-          <ul class="lista-quad">${trilhas.map(t => `<li><i style="background:${t.cor}"></i><span><b>${t.trimestre} · ${esc(t.nome)}</b>: ${esc(t.subtitulo)}</span></li>`).join('')}</ul></div>
+          <div><p>${txt(textos.espiral)} Cada ponto é um curso, e o número mostra o ano. Toque em um ponto para ver qual é.</p>
+          <div class="espiral-legenda" id="espiral-legenda" aria-live="polite"></div></div>
         </div>
         ${trilhas.map(t => `<div class="trilha" style="border-color:${t.cor}"><span class="rotulo" style="color:${t.id === 'T3' ? '#8a5f00' : t.cor}">${t.trimestre}</span>
-          <h3>${esc(t.nome)}</h3><div class="sub">${esc(t.subtitulo)}</div><p>${txt(t.texto)}</p></div>`).join('')}
+          <h3>${esc(t.nome)}</h3><div class="sub">${esc(t.subtitulo)}</div><p>${txt(t.texto)}</p>
+          <a class="ver-trilha" href="#trilha-${t.id}">Ver os 5 cursos desta trilha</a></div>`).join('')}
       </div>
 
       <div class="bloco">
         <span class="rotulo traco">O fio condutor</span>
         <h2>O plano de Deus, ano a ano</h2>
         <p>${txt(textos.fioCondutor[0])}</p>
-        <div class="arco">${arco.map(a => `<div><b>${a.ano}</b><span>${esc(a.momento)}</span></div>`).join('')}</div>
+        <ol class="arco">${arco.map(a => `<li><a href="#ano-${a.ano}"><b>${a.ano}</b><span class="tema">${esc(a.momento)}</span><span class="civil">${a.civil}</span></a></li>`).join('')}</ol>
         <p>${txt(textos.fioCondutor[1])}</p>
-        <div class="conversam"><b>Cursos que conversam entre si.</b> ${txt(textos.conversam)}</div>
+        <div class="conversam"><b>Cursos que conversam entre si.</b> ${txt(textos.conversam)}
+          <div class="pares">${textos.pares.map((frase, i) => { const n = i + 2; return `<div class="par"><small>Ano ${n}: ${esc(frase)}</small>
+            <div class="par-cursos"><a href="#curso-${n}-T2" style="border-left-color:${t2.cor}">${esc(tituloDe(n, 'T2'))}</a><a href="#curso-${n}-T4" style="border-left-color:${t4.cor}">${esc(tituloDe(n, 'T4'))}</a></div></div>`; }).join('')}</div>
+        </div>
       </div></div>`;
+    legendaEspiral('1-T1');
   }
 
   /* ---------- 2027 ---------- */
@@ -567,7 +593,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todas</button>
         ${trilhas.map(t => `<button class="chip" type="button" data-filtro="${t.id}" aria-pressed="false"><i style="background:${t.cor}"></i>${esc(t.nome)}</button>`).join('')}
       </div>
-      ${anos.map(a => `<div class="ano">
+      ${anos.map(a => `<div class="ano" id="ano-${a.ano}">
         <div class="ano-topo"><div class="ano-num">${a.ano}</div>
           <div><span class="rotulo">Ano ${a.ano} · ${a.anoCivil}</span><h3>${esc(a.tema)}</h3><p>${txt(a.texto)}</p></div></div>
         <div class="cursos-ano">${grade.filter(g => g.ano === a.ano).map(g => { const t = trilhaPor(g.trilha); return `
@@ -604,6 +630,10 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
     painel.hidden = false;
     document.body.style.overflow = 'hidden';
     painel.querySelector('.fechar').focus();
+  }
+  function filtrarGrade(id) {
+    document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtro === id)));
+    document.querySelectorAll('.curso-grade').forEach(b => { b.hidden = id !== 'todos' && b.dataset.trilha !== id; });
   }
   function fecharCurso() { $('#detalhe-curso').hidden = true; document.body.style.overflow = ''; }
 
@@ -682,6 +712,13 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
       return;
     }
     if ((m = h.match(/^livro-(.+)$/))) { mostrar('leituras'); if (abrirLivro(m[1])) return; }
+    if ((m = h.match(/^trilha-(T[1-4])$/))) { mostrar('cinco-anos'); filtrarGrade(m[1]); window.scrollTo(0, 0); return; }
+    if ((m = h.match(/^ano-([1-5])$/))) {
+      mostrar('cinco-anos'); filtrarGrade('todos');
+      const el = document.getElementById(h);
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      return;
+    }
     if ((m = h.match(/^curso-(\d)-(T\d)$/))) { mostrar('cinco-anos'); abrirCurso(`${m[1]}-${m[2]}`); return; }
     mostrar('inicio');
   }
@@ -720,14 +757,16 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
     const lv = e.target.closest('[data-livro]');
     if (lv) { mostrarLivro(Number(lv.dataset.livro), lv); return; }
     const f = e.target.closest('[data-filtro]');
-    if (f) {
-      document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', String(b === f)));
-      document.querySelectorAll('.curso-grade').forEach(b => { b.hidden = f.dataset.filtro !== 'todos' && b.dataset.trilha !== f.dataset.filtro; });
-      return;
-    }
+    if (f) { filtrarGrade(f.dataset.filtro); return; }
+    const pt = e.target.closest('.ponto');
+    if (pt) { legendaEspiral(pt.dataset.ponto); return; }
     if (e.target.closest('.fechar') || e.target.id === 'detalhe-curso' || e.target.closest('#detalhe-curso a[href^="#"]')) fecharCurso();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCurso(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharCurso();
+    const pt = e.target.closest && e.target.closest('.ponto');
+    if (pt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); legendaEspiral(pt.dataset.ponto); }
+  });
   $('#compartilhar-topo').addEventListener('click', () => compartilhar(location.hash, ''));
   window.addEventListener('hashchange', rotear);
 
