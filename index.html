@@ -460,7 +460,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:10px;flex-wra
         <ol class="arco">${arco.map(a => `<li><a href="#ano-${a.ano}"><b>${a.ano}</b><span class="tema">${esc(a.momento)}</span><span class="civil">${a.civil}</span></a></li>`).join('')}</ol>
         <p>${txt(textos.fioCondutor[1])}</p>
         <div class="conversam"><b>Cursos que conversam entre si.</b> ${txt(textos.conversam)}
-          <div class="pares">${textos.pares.map((frase, i) => { const n = i + 2; return `<div class="par"><small>Ano ${n}: ${esc(frase)}</small>
+          <div class="pares">${textos.pares.map((frase, i) => { const n = i + 1; return `<div class="par"><small>Ano ${n}: ${esc(frase)}</small>
             <div class="par-cursos"><a href="#curso-${n}-T2" style="border-left-color:${t2.cor}">${esc(tituloDe(n, 'T2'))}</a><a href="#curso-${n}-T4" style="border-left-color:${t4.cor}">${esc(tituloDe(n, 'T4'))}</a></div></div>`; }).join('')}</div>
         </div>
       </div></div>`;
